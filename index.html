@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 ULTIMATE HELL DASHBOARD V2 😈</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Metal+Mania&display=swap');
+        
+        :root {
+            --hell-black: #0a0000;
+            --blood-red: #8b0000;
+            --flame-orange: #ff4500;
+            --fire-yellow: #ffa500;
+            --bone-white: #f5f5dc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cinzel', serif;
+            background: linear-gradient(180deg, #000000 0%, #1a0000 50%, #000000 100%);
+            color: var(--bone-white);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            font-size: 18px;
+        }
+        
+        /* TEXT OUTLINE */
+        h1, h2, h3, h4, h5, h6, .stat-value, .tab, button {
+            text-shadow: 
+                -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000,
+                0 0 10px var(--flame-orange);
+        }
+        
+        /* FIRE BACKGROUND */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at bottom, transparent 0%, #000000 100%);
+            z-index: -1;
+            animation: hellPulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes hellPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* FLOATING EMBERS */
+        .ember {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: var(--flame-orange);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--flame-orange);
+            animation: float 15s linear infinite;
+            opacity: 0;
+            z-index: -1;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
+        }
+        
+        /* ANIME DEMON/LICH GRAPHICS */
+        .demon-left, .demon-right {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 200px;
+            height: 300px;
+            opacity: 0.2;
+            z-index: -1;
+            animation: demonPulse 3s ease-in-out infinite;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        
+        .demon-left {
+            left: 2%;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><defs><linearGradient id="demonGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:%238b0000;stop-opacity:1" /><stop offset="100%" style="stop-color:%23ff4500;stop-opacity:1" /></linearGradient></defs><path fill="url(%23demonGrad)" d="M100,20 L80,40 L60,30 L50,50 L40,60 L45,80 L30,100 L40,120 L35,150 L50,180 L45,220 L60,260 L80,280 L100,290 L120,280 L140,260 L155,220 L150,180 L165,150 L160,120 L170,100 L155,80 L160,60 L150,50 L140,30 L120,40 Z M100,50 L110,60 L105,75 L95,75 L90,60 Z M75,90 Q70,95 75,100 Q80,95 75,90 Z M125,90 Q120,95 125,100 Q130,95 125,90 Z M100,110 L90,130 L85,145 L95,155 L105,155 L115,145 L110,130 Z"/><circle cx="75" cy="95" r="8" fill="%23ff0000" opacity="0.8"/><circle cx="125" cy="95" r="8" fill="%23ff0000" opacity="0.8"/><path fill="none" stroke="%23ff4500" stroke-width="3" d="M60,200 Q100,230 140,200"/></svg>');
+        }
+        
+        .demon-right {
+            right: 2%;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><defs><linearGradient id="lichGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:%234b0082;stop-opacity:1" /><stop offset="100%" style="stop-color:%238b0000;stop-opacity:1" /></linearGradient></defs><path fill="url(%23lichGrad)" d="M100,10 L90,25 L70,20 L60,35 L50,45 L55,65 L40,85 L45,105 L35,130 L50,160 L40,200 L55,240 L65,270 L85,290 L100,295 L115,290 L135,270 L145,240 L160,200 L150,160 L165,130 L155,105 L160,85 L145,65 L150,45 L140,35 L130,20 L110,25 Z M100,40 L115,50 L110,70 L90,70 L85,50 Z M70,100 L75,110 L70,120 L65,110 Z M130,100 L135,110 L130,120 L125,110 Z M100,130 L85,150 L80,170 L95,185 L105,185 L120,170 L115,150 Z"/><rect x="65" y="100" width="10" height="20" fill="%2300ff00" opacity="0.9" rx="2"/><rect x="125" y="100" width="10" height="20" fill="%2300ff00" opacity="0.9" rx="2"/><path fill="none" stroke="%234b0082" stroke-width="4" d="M50,220 L100,200 L150,220 M70,240 L100,225 L130,240"/></svg>');
+        }
+        
+        @keyframes demonPulse {
+            0%, 100% { opacity: 0.2; transform: translateY(-50%) scale(1); }
+            50% { opacity: 0.35; transform: translateY(-50%) scale(1.05); }
+        }
+        
+        /* AUDIO CONTROLS */
+        .audio-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(139, 0, 0, 0.8);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 2px solid var(--flame-orange);
+        }
+        
+        .audio-btn {
+            padding: 0.7rem 1.2rem;
+            background: linear-gradient(45deg, var(--blood-red), #000);
+            color: var(--fire-yellow);
+            border: 2px solid var(--flame-orange);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .audio-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--flame-orange);
+        }
+        
+        /* HEADER */
+        .header {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(180deg, #1a0000 0%, transparent 100%);
+            border-bottom: 3px solid var(--blood-red);
+            position: relative;
+        }
+        
+        .main-title {
+            font-family: 'Metal Mania', cursive;
+            font-size: 5rem;
+            color: var(--blood-red);
+            letter-spacing: 5px;
+            margin-bottom: 1rem;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes titleGlow {
+            0%, 100% { 
+                text-shadow: 
+                    -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000,
+                    0 0 20px var(--flame-orange), 0 0 40px var(--blood-red);
+            }
+            50% {
+                text-shadow: 
+                    -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000,
+                    0 0 30px var(--fire-yellow), 0 0 50px var(--flame-orange);
+            }
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--flame-orange);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        /* CONTAINER */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* TYPE FILTER BUTTONS */
+        .type-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .type-btn {
+            padding: 1rem 2rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, var(--blood-red), #000);
+            color: var(--bone-white);
+            border: 2px solid var(--blood-red);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .type-btn:hover {
+            transform: scale(1.05);
+            border-color: var(--flame-orange);
+            box-shadow: 0 0 20px var(--flame-orange);
+        }
+        
+        .type-btn.active {
+            background: linear-gradient(45deg, var(--flame-orange), var(--blood-red));
+            border-color: var(--fire-yellow);
+            box-shadow: 0 0 30px var(--fire-yellow);
+            font-weight: bold;
+            color: #000;
+        }
+        
+        /* RANDOM BUTTONS */
+        .random-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .random-btn {
+            padding: 1.5rem;
+            font-family: 'Metal Mania', cursive;
+            font-size: 1.3rem;
+            background: linear-gradient(45deg, var(--blood-red), #000, var(--blood-red));
+            background-size: 200% 200%;
+            color: var(--fire-yellow);
+            border: 3px solid var(--flame-orange);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: fireGradient 3s ease infinite;
+        }
+        
+        @keyframes fireGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .random-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px var(--flame-orange);
+        }
+        
+        /* SEARCH BAR WITH DROPDOWN */
+        .search-section {
+            position: relative;
+            margin: 2rem 0;
+        }
+        
+        .search-bar {
+            width: 100%;
+            padding: 1.5rem 2rem;
+            font-size: 1.3rem;
+            background: rgba(0, 0, 0, 0.8);
+            border: 3px solid var(--blood-red);
+            border-radius: 50px;
+            color: var(--bone-white);
+            font-family: 'Cinzel', serif;
+            box-shadow: 0 0 20px rgba(139, 0, 0, 0.5);
+        }
+        
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--flame-orange);
+            box-shadow: 0 0 30px var(--flame-orange);
+        }
+        
+        /* SEARCH DROPDOWN */
+        .search-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            max-height: 500px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.95);
+            border: 3px solid var(--blood-red);
+            border-top: none;
+            border-radius: 0 0 20px 20px;
+            margin-top: -10px;
+            padding-top: 10px;
+            display: none;
+            z-index: 100;
+        }
+        
+        .search-dropdown.active {
+            display: block;
+        }
+        
+        .search-result-item {
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(139, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .search-result-item:hover {
+            background: rgba(139, 0, 0, 0.4);
+            border-left: 5px solid var(--flame-orange);
+        }
+        
+        .search-result-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--fire-yellow);
+            margin-bottom: 0.5rem;
+        }
+        
+        .search-result-meta {
+            font-size: 1rem;
+            color: var(--bone-white);
+            opacity: 0.8;
+        }
+        
+        .search-result-genres {
+            font-size: 0.95rem;
+            color: var(--flame-orange);
+            margin-top: 0.3rem;
+        }
+        
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.3), rgba(0, 0, 0, 0.8));
+            border: 3px solid var(--blood-red);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--flame-orange);
+            box-shadow: 0 10px 30px var(--blood-red);
+        }
+        
+        .stat-value {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--fire-yellow);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            color: var(--bone-white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* GENRE FILTER */
+        .filter-section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: rgba(139, 0, 0, 0.2);
+            border: 3px solid var(--blood-red);
+            border-radius: 15px;
+        }
+        
+        .filter-section h3 {
+            font-family: 'Metal Mania', cursive;
+            font-size: 2.2rem;
+            color: var(--flame-orange);
+            margin-bottom: 1rem;
+        }
+        
+        .genre-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        
+        .genre-checkbox {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--blood-red);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .genre-checkbox:hover {
+            background: rgba(139, 0, 0, 0.3);
+            border-color: var(--flame-orange);
+        }
+        
+        .genre-checkbox input {
+            margin-right: 0.7rem;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+        
+        .genre-checkbox.selected {
+            background: rgba(139, 0, 0, 0.6);
+            border-color: var(--fire-yellow);
+            box-shadow: 0 0 15px var(--flame-orange);
+        }
+        
+        .popularity-badge {
+            margin-left: auto;
+            background: rgba(255, 69, 0, 0.3);
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--fire-yellow);
+        }
+        
+        /* TABS */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            border: 3px solid var(--blood-red);
+        }
+        
+        .tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #000000, #1a0000);
+            border: 2px solid var(--blood-red);
+            border-radius: 10px;
+            color: var(--bone-white);
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .tab:hover {
+            background: linear-gradient(135deg, var(--blood-red), #000000);
+            border-color: var(--flame-orange);
+            transform: translateY(-3px);
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, var(--blood-red), var(--flame-orange));
+            border-color: var(--fire-yellow);
+            color: #000;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(255, 69, 0, 0.5);
+        }
+        
+        /* CONTENT SECTIONS */
+        .content-section {
+            display: none;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.7);
+            border: 3px solid var(--blood-red);
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .content-section h2 {
+            font-family: 'Metal Mania', cursive;
+            font-size: 3rem;
+            color: var(--flame-orange);
+            margin-bottom: 1rem;
+        }
+        
+        /* CHART */
+        .chart-container {
+            position: relative;
+            height: 500px;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--blood-red);
+            border-radius: 10px;
+        }
+        
+        /* TOP 50 */
+        .top50-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            max-height: 800px;
+            overflow-y: auto;
+        }
+        
+        .rank-item {
+            display: grid;
+            grid-template-columns: 80px 1fr auto auto;
+            gap: 1.5rem;
+            align-items: center;
+            padding: 1.5rem;
+            background: linear-gradient(90deg, rgba(139, 0, 0, 0.4), rgba(0, 0, 0, 0.8));
+            border: 2px solid var(--blood-red);
+            border-radius: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        
+        .rank-item:hover {
+            background: linear-gradient(90deg, rgba(139, 0, 0, 0.6), rgba(0, 0, 0, 0.9));
+            border-color: var(--flame-orange);
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(255, 69, 0, 0.3);
+        }
+        
+        .rank-number {
+            font-family: 'Metal Mania', cursive;
+            font-size: 3rem;
+            color: var(--fire-yellow);
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .rank-number.top3 {
+            font-size: 4rem;
+            background: linear-gradient(45deg, var(--fire-yellow), var(--flame-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .rank-title {
+            font-weight: bold;
+            color: var(--bone-white);
+            font-size: 1.3rem;
+        }
+        
+        .rank-rating {
+            color: var(--fire-yellow);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .google-btn {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(45deg, #4285f4, #34a853);
+            border: 2px solid #4285f4;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+        
+        .google-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(66, 133, 244, 0.5);
+        }
+        
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(0, 0, 0, 0.5);
+            font-size: 1.1rem;
+        }
+        
+        thead {
+            background: linear-gradient(135deg, var(--blood-red), #000000);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        th {
+            padding: 1.5rem;
+            text-align: left;
+            color: var(--fire-yellow);
+            font-weight: bold;
+            border-bottom: 3px solid var(--flame-orange);
+            font-size: 1.2rem;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid rgba(139, 0, 0, 0.3);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        tbody tr:hover {
+            background: rgba(139, 0, 0, 0.3);
+        }
+        
+        td {
+            padding: 1.2rem;
+            color: var(--bone-white);
+        }
+        
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+        }
+        
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1a0000, #000000);
+            border: 3px solid var(--blood-red);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 0 50px var(--blood-red);
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 3rem;
+            color: var(--flame-orange);
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+        
+        .modal-title {
+            font-family: 'Metal Mania', cursive;
+            font-size: 2.5rem;
+            color: var(--fire-yellow);
+            margin-bottom: 1rem;
+        }
+        
+        /* LOADING */
+        .loading {
+            text-align: center;
+            padding: 5rem;
+            font-size: 2.5rem;
+            color: var(--flame-orange);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--blood-red);
+            border-radius: 6px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--flame-orange);
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .main-title { font-size: 3rem; }
+            .demon-left, .demon-right { width: 120px; height: 180px; }
+            .rank-item { grid-template-columns: 60px 1fr; }
+            .google-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- FLOATING EMBERS -->
+    <div id="embersContainer"></div>
+    
+    <!-- ANIME DEMON/LICH GRAPHICS -->
+    <div class="demon-left"></div>
+    <div class="demon-right"></div>
+    
+    <!-- AUDIO CONTROLS -->
+    <div class="audio-controls">
+        <button class="audio-btn" id="audioToggle" onclick="toggleAudio()">🔥 Fire Sound: OFF</button>
+        <audio id="fireAudio" loop>
+            <source src="data:audio/mp3;base64," type="audio/mp3">
+        </audio>
+    </div>
+    
+    <!-- HEADER -->
+    <div class="header">
+        <h1 class="main-title">🔥 ULTIMATE HELL V2 😈</h1>
+        <p class="subtitle">44,253 Entries • Live Search • Type Filters • Random Discovery</p>
+    </div>
+    
+    <!-- CONTAINER -->
+    <div class="container">
+        
+        <!-- TYPE FILTER BUTTONS -->
+        <div class="type-filters">
+            <button class="type-btn active" onclick="setTypeFilter('all')">🔥 ALL (44K)</button>
+            <button class="type-btn" onclick="setTypeFilter('anime')">📺 ANIME (14K)</button>
+            <button class="type-btn" onclick="setTypeFilter('manga')">📖 MANGA (22K)</button>
+            <button class="type-btn" onclick="setTypeFilter('manhwa')">🇰🇷 MANHWA (4.6K)</button>
+            <button class="type-btn" onclick="setTypeFilter('manhua')">🇨🇳 MANHUA (2.9K)</button>
+        </div>
+        
+        <!-- RANDOM BUTTONS -->
+        <div class="random-buttons">
+            <button class="random-btn" onclick="randomContent('anime')">
+                🎲 RANDOM ANIME
+            </button>
+            <button class="random-btn" onclick="randomContent('manga')">
+                🎲 RANDOM MANGA
+            </button>
+            <button class="random-btn" onclick="randomContent('manhwa')">
+                🎲 RANDOM MANHWA
+            </button>
+            <button class="random-btn" onclick="randomContent('manhua')">
+                🎲 RANDOM MANHUA
+            </button>
+        </div>
+        
+        <!-- SEARCH WITH LIVE DROPDOWN -->
+        <div class="search-section">
+            <input type="text" 
+                   class="search-bar" 
+                   id="searchBar" 
+                   placeholder="🔍 Type to search (e.g., 'full' for Fullmetal Alchemist)..."
+                   oninput="liveSearch(this.value)"
+                   onfocus="showDropdown()"
+                   autocomplete="off">
+            <div class="search-dropdown" id="searchDropdown"></div>
+        </div>
+        
+        <!-- STATS -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="totalContent">44,253</div>
+                <div class="stat-label">Total Content</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="avgRating">0.00</div>
+                <div class="stat-label">Avg Rating</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="filteredCount">44,253</div>
+                <div class="stat-label">Filtered Results</div>
+            </div>
+        </div>
+        
+        <!-- GENRE FILTER -->
+        <div class="filter-section">
+            <h3>🔥 FILTER BY GENRES (Sorted by Popularity)</h3>
+            <div class="genre-grid" id="genreCheckboxes"></div>
+            <div id="filterInfo" style="margin-top: 1rem; padding: 1rem; text-align: center; color: var(--fire-yellow);"></div>
+        </div>
+        
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('top50')">👑 TOP 50</button>
+            <button class="tab" onclick="showTab('genre')">📊 Genre Analysis</button>
+            <button class="tab" onclick="showTab('comparison')">⚖️ Comparison</button>
+            <button class="tab" onclick="showTab('distribution')">📈 Distribution</button>
+            <button class="tab" onclick="showTab('type')">📱 Type Analysis</button>
+            <button class="tab" onclick="showTab('scatter')">🎯 Scatter Plot</button>
+            <button class="tab" onclick="showTab('browse')">📖 Browse All</button>
+        </div>
+        
+        <!-- TOP 50 -->
+        <div id="top50" class="content-section active">
+            <h2>👑 TOP 50 RANKING</h2>
+            <div class="top50-container" id="top50Container"></div>
+        </div>
+        
+        <!-- GENRE ANALYSIS -->
+        <div id="genre" class="content-section">
+            <h2>📊 GENRE ANALYSIS</h2>
+            <div class="chart-container">
+                <canvas id="genreChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- COMPARISON -->
+        <div id="comparison" class="content-section">
+            <h2>⚖️ TYPE COMPARISON</h2>
+            <div class="chart-container">
+                <canvas id="comparisonChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- DISTRIBUTION -->
+        <div id="distribution" class="content-section">
+            <h2>📈 RATING DISTRIBUTION</h2>
+            <div class="chart-container">
+                <canvas id="distributionChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- TYPE ANALYSIS -->
+        <div id="type" class="content-section">
+            <h2>📱 TYPE BREAKDOWN</h2>
+            <div class="chart-container">
+                <canvas id="typeChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- SCATTER PLOT -->
+        <div id="scatter" class="content-section">
+            <h2>🎯 RATING VS POPULARITY</h2>
+            <div class="chart-container">
+                <canvas id="scatterChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- BROWSE ALL -->
+        <div id="browse" class="content-section">
+            <h2>📖 BROWSE ALL CONTENT</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Rating</th>
+                            <th>Type</th>
+                            <th>Genres</th>
+                            <th>Year</th>
+                            <th>Search</th>
+                        </tr>
+                    </thead>
+                    <tbody id="browseTable"></tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- MODAL -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+    
+    <div id="loadingIndicator" class="loading">
+        🔥 SUMMONING FROM THE DEPTHS OF HELL... 😈
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="ultimate_v2.js"></script>
+    
+    <script>
+        // CREATE FLOATING EMBERS
+        function createEmbers() {
+            const container = document.getElementById('embersContainer');
+            for (let i = 0; i < 50; i++) {
+                const ember = document.createElement('div');
+                ember.className = 'ember';
+                ember.style.left = Math.random() * 100 + '%';
+                ember.style.animationDelay = Math.random() * 15 + 's';
+                ember.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(ember);
+            }
+        }
+        createEmbers();
+        
+        // AUDIO TOGGLE
+        let audioPlaying = false;
+        function toggleAudio() {
+            const audio = document.getElementById('fireAudio');
+            const btn = document.getElementById('audioToggle');
+            
+            if (audioPlaying) {
+                audio.pause();
+                btn.textContent = '🔥 Fire Sound: OFF';
+                audioPlaying = false;
+            } else {
+                // Use Web Audio API to generate crackling fire sound
+                playFireSound();
+                btn.textContent = '🔥 Fire Sound: ON';
+                audioPlaying = true;
+            }
+        }
+        
+        // Generate fire crackling sound with Web Audio API
+        let audioContext;
+        let fireSource;
+        
+        function playFireSound() {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            
+            // Create buffer for fire crackling
+            const bufferSize = audioContext.sampleRate * 4;
+            const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
+            const data = buffer.getChannelData(0);
+            
+            // Generate brown noise with random crackles
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = (Math.random() * 2 - 1) * 0.3;
+                // Add random crackles
+                if (Math.random() < 0.02) {
+                    data[i] += (Math.random() * 2 - 1) * 0.5;
+                }
+            }
+            
+            fireSource = audioContext.createBufferSource();
+            fireSource.buffer = buffer;
+            fireSource.loop = true;
+            
+            // Add low-pass filter for warmth
+            const filter = audioContext.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 800;
+            
+            fireSource.connect(filter);
+            filter.connect(audioContext.destination);
+            fireSource.start(0);
+        }
+        
+        // Click outside to close dropdown
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search-section')) {
+                document.getElementById('searchDropdown').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
